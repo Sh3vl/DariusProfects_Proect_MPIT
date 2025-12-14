@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Content Platform</title>
+    
+    <!-- Подключаем стили -->
+    <link rel="stylesheet" href="background/background_style.css">
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/navigation.css">
+    <link rel="stylesheet" href="assets/css/auth.css">
+    <link rel="stylesheet" href="assets/css/ai-services.css">
+    
+    <!-- Подключаем иконки -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iOCIgZmlsbD0iIzY2NjZmZiIvPgo8cGF0aCBkPSJNOCAxMkg4LjAxTTI0IDEySDE2TTI0IDE2SDE2TTI0IDIwSDE2TTggMTZIOC4wMU04IDIwSDguMDEiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjwvc3ZnPgo=">
+    <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iOCIgZmlsbD0iIzY2NjZmZiIvPgo8cGF0aCBkPSJNOCAxMkg4LjAxTTI0IDEySDE2TTI0IDE2SDE2TTI0IDIwSDE2TTggMTZIOC4wMU04IDIwSDguMDEiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjwvc3ZnPgo=">
+</head>
+<body>
+    <!-- Левая навигационная панель -->
+    <nav id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="fas fa-robot"></i>
+                <span class="logo-text">AI Platform</span>
+            </div>
+            <button class="sidebar-toggle" id="sidebar-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Профиль пользователя -->
+        <div class="user-profile" id="user-profile">
+            <!-- Состояние: не авторизован -->
+            <div class="auth-section" id="auth-section">
+                <div class="auth-avatar">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <div class="auth-buttons">
+                    <button class="btn btn-primary" id="login-btn">Войти</button>
+                    <button class="btn btn-secondary" id="register-btn">Регистрация</button>
+                </div>
+            </div>
+            
+            <!-- Состояние: авторизован (скрыто по умолчанию) -->
+            <div class="user-info hidden" id="user-info">
+                <div class="avatar-placeholder" id="user-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="user-details">
+                    <span class="username" id="username">Имя Пользователя</span>
+                    <span class="user-role" id="user-role">Пользователь</span>
+                </div>
+                <button class="btn btn-logout" id="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Меню навигации -->
+        <div class="nav-menu">
+            <ul class="nav-list">
+                <li class="nav-item active" data-page="main">
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-home"></i>
+                        <span class="nav-text">Главная</span>
+                    </a>
+                </li>
+                <li class="nav-item" data-page="ai-services">
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-brain"></i>
+                        <span class="nav-text">ИИ-Сервисы</span>
+                    </a>
+                </li>
+                <li class="nav-item" data-page="projects">
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-folder-open"></i>
+                        <span class="nav-text">Мои проекты</span>
+                    </a>
+                </li>
+                <li class="nav-item" data-page="social-networks">
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-share-alt"></i>
+                        <span class="nav-text">Социальные сети</span>
+                    </a>
+                </li>
+                <li class="nav-item" data-page="archive">
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-archive"></i>
+                        <span class="nav-text">Архив</span>
+                    </a>
+                </li>
+                <li class="nav-item" data-page="analytics">
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-chart-bar"></i>
+                        <span class="nav-text">Аналитика</span>
+                    </a>
+                </li>
+                <li class="nav-item" data-page="pricing">
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-crown"></i>
+                        <span class="nav-text">Тарифы</span>
+                    </a>
+                </li>
+                <li class="nav-item" data-page="about">
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-info-circle"></i>
+                        <span class="nav-text">О нас</span>
+                    </a>
+                </li>
+                <li class="nav-item" data-page="support">
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-life-ring"></i>
+                        <span class="nav-text">Поддержка</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Дополнительное меню для админов (скрыто по умолчанию) -->
+        <div class="admin-menu hidden" id="admin-menu">
+            <div class="menu-divider"></div>
+            <ul class="nav-list">
+                <li class="nav-item" data-page="admin-dashboard">
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span class="nav-text">Админ панель</span>
+                    </a>
+                </li>
+                <li class="nav-item" data-page="admin-users">
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-users-cog"></i>
+                        <span class="nav-text">Пользователи</span>
+                    </a>
+                </li>
+                <li class="nav-item" data-page="admin-moderation">
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-shield-alt"></i>
+                        <span class="nav-text">Модерация</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Основной контент -->
+    <main class="main-content" id="main-content">
+        <!-- Страница: Главная -->
+        <div class="content-page active" id="page-main">
+            <div class="page-header">
+                <h1>Добро пожаловать в AI Content Platform</h1>
+                <p>Создавайте, преобразуйте и публикуйте контент с помощью искусственного интеллекта</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                </div>
+                <div class="feature-card">
+                </div>
+                <div class="feature-card">
+                </div>
+            </div>
+        </div>
+
+        <!-- Страница: ИИ-Сервисы -->
+        <div class="content-page" id="page-ai-services">
+            <div class="page-header">
+                <h1>ИИ-Сервисы</h1>
+                <p>Преобразование и создание контента с помощью искусственного интеллекта</p>
+            </div>
+
+            <div class="ai-workspace">
+                <!-- Панель загрузки контента -->
+                <div class="content-input-panel">
+                    <h3>Загрузка контента</h3>
+                    
+                    <!-- Табы для выбора типа загрузки -->
+                    <div class="input-tabs">
+                        <button class="tab-btn active" data-tab="url">
+                            <i class="fas fa-link"></i>
+                            Ссылка на пост
+                        </button>
+                        <button class="tab-btn" data-tab="text-image">
+                            <i class="fas fa-file-alt"></i>
+                            Текст + Изображение
+                        </button>
+                        <button class="tab-btn" data-tab="text-only">
+                            <i class="fas fa-font"></i>
+                            Только текст
+                        </button>
+                        <button class="tab-btn" data-tab="image-only">
+                            <i class="fas fa-image"></i>
+                            Только изображение
+                        </button>
+                    </div>
+
+                    <!-- Контент табов -->
+                    <div class="tab-content">
+                        <!-- Вкладка: Ссылка на пост -->
+                        <div class="tab-pane active" id="tab-url">
+                            <div class="input-group">
+                                <label for="post-url">Введите ссылку на пост:</label>
+                                <div class="url-input-wrapper">
+                                    <input type="url" id="post-url" placeholder="https://vk.com/wall-123456_789" class="url-input-pole">
+                                    <button class="btn btn-primary" id="parse-url-btn">
+                                        <i class="fas fa-download"></i>
+                                        Загрузить
+                                    </button>
+                                </div>
+                                <div class="supported-platforms">
+                                    <small>Поддерживаемые платформы: VK, Telegram</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Вкладка: Текст + Изображение -->
+                        <div class="tab-pane" id="tab-text-image">
+                            <div class="dual-input">
+                                <div class="text-input-section">
+                                    <label for="input-text">Текст поста:</label>
+                                    <textarea id="input-text" placeholder="Введите текст вашего поста..."></textarea>
+                                    <div class="text-stats">
+                                        <span id="char-count">0 символов</span>
+                                    </div>
+                                </div>
+                                <div class="image-input-section">
+                                    <label>Изображение:</label>
+                                    <div class="image-upload-area" id="image-upload-area">
+                                        <div class="upload-placeholder">
+                                            <i class="fas fa-cloud-upload-alt"></i>
+                                            <p>Перетащите изображение сюда или нажмите для выбора</p>
+                                            <small>PNG, JPG, GIF до 10MB</small>
+                                        </div>
+                                        <input type="file" id="image-input" accept="image/*" hidden>
+                                    </div>
+                                    <div class="image-preview hidden" id="image-preview">
+                                        <img id="preview-img" src="" alt="Preview">
+                                        <button class="remove-image-btn" id="remove-image-btn">
+                                            <i class="fas fa-times"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Вкладка: Только текст -->
+                        <div class="tab-pane" id="tab-text-only">
+                            <div class="input-group">
+                                <label for="text-only-input">Текст для обработки:</label>
+                                <textarea id="text-only-input" placeholder="Введите текст для преобразования..."></textarea>
+                                <div class="text-tools">
+                                    <button class="tool-btn" title="Вставить из буфера" id="paste-btn">
+                                        <i class="fas fa-paste"></i>
+                                    </button>
+                                    <button class="tool-btn" title="Очистить" id="clear-text-btn">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                    <span class="text-length" id="text-length">0/2000</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Вкладка: Только изображение -->
+                        <div class="tab-pane" id="tab-image-only">
+                            <div class="input-group">
+                                <label>Загрузите изображение для анализа:</label>
+                                <div class="image-upload-zone" id="image-only-upload">
+                                    <div class="upload-content">
+                                        <i class="fas fa-image"></i>
+                                        <h4>Добавить изображение</h4>
+                                        <p>Поддерживаемые форматы: JPG, PNG, GIF, WebP</p>
+                                        <p class="feature-note">📋 Анализ изображений - в разработке</p>
+                                        <button class="btn btn-outline" disabled>Выберите файл</button>
+                                    </div>
+                                    <input type="file" accept="image/*" hidden disabled>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Панель настроек ИИ -->
+                <div class="ai-settings-panel">
+                    <h3>Настройки обработки</h3>
+                    
+                    <!-- Выбор ИИ модели -->
+                    <div class="ai-model-selector">
+                        <label>Выберите ИИ модель:</label>
+                        <div class="model-options">
+                            <div class="model-option">
+                                <input type="radio" id="gigachat" name="ai-model" value="gigachat" checked>
+                                <label for="gigachat" class="model-card">
+                                    <div class="model-icon gigachat-icon">
+                                        <i class="fas fa-brain"></i>
+                                    </div>
+                                    <div class="model-info">
+                                        <h4>ГигаЧат Pro</h4>
+                                        <p>Российская ИИ-модель от Сбера. Лучше для русского языка</p>
+                                        <span class="model-status available">✅ Доступно</span>
+                                    </div>
+                                </label>
+                            </div>
+                            
+                            <div class="model-option">
+                                <input type="radio" id="alice-ai" name="ai-model" value="alice" disabled>
+                                <label for="alice-ai" class="model-card disabled">
+                                    <div class="model-icon alice-icon">
+                                        <i class="fas fa-magic"></i>
+                                    </div>
+                                    <div class="model-info">
+                                        <h4>DALL-E (изображения)</h4>
+                                        <p>Генерация изображений по текстовому описанию</p>
+                                        <span class="model-status development">🔧 В разработке</span>
+                                    </div>
+                                </label>
+                            </div>
+                            
+                            <div class="model-option">
+                                <input type="radio" id="auto-select" name="ai-model" value="auto" disabled>
+                                <label for="auto-select" class="model-card disabled">
+                                    <div class="model-icon auto-icon">
+                                        <i class="fas fa-wand-magic-sparkles"></i>
+                                    </div>
+                                    <div class="model-info">
+                                        <h4>Автовыбор модели</h4>
+                                        <p>Система автоматически выберет лучшую модель</p>
+                                        <span class="model-status development">🔧 В разработке</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Настройки обработки -->
+                    <div class="processing-options">
+                        <h4>Что нужно сделать с контентом:</h4>
+                        
+                        <div class="option-group">
+                            <div class="option-item">
+                                <input type="checkbox" id="transform-text" checked>
+                                <label for="transform-text">
+                                    <i class="fas fa-edit"></i>
+                                    Преобразовать текст
+                                </label>
+                            </div>
+                            
+                            <div class="option-item">
+                                <input type="checkbox" id="keep-image" disabled>
+                                <label for="keep-image" class="disabled">
+                                    <i class="fas fa-image"></i>
+                                    Обработать изображение <small>(скоро)</small>
+                                </label>
+                            </div>
+                            
+                            <div class="option-item">
+                                <input type="checkbox" id="generate-variants">
+                                <label for="generate-variants">
+                                    <i class="fas fa-copy"></i>
+                                    Создать несколько вариантов
+                                </label>
+                            </div>
+                            
+                            <div class="option-item">
+                                <input type="checkbox" id="auto-hashtags" checked>
+                                <label for="auto-hashtags">
+                                    <i class="fas fa-hashtag"></i>
+                                    Добавить хештеги
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Дополнительные настройки -->
+                    <div class="advanced-settings">
+                        <h4>Дополнительные настройки:</h4>
+                        
+                        <div class="setting-item">
+                            <label for="creativity-level">Уровень креативности:</label>
+                            <div class="slider-container">
+                                <input type="range" id="creativity-level" min="0.1" max="2.0" step="0.1" value="0.7">
+                                <div class="slider-labels">
+                                    <span>Консервативно</span>
+                                    <span>Креативно</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <label for="content-style">Стиль контента:</label>
+                            <select id="content-style">
+                                <option value="neutral">Нейтральный</option>
+                                <option value="formal">Формальный</option>
+                                <option value="casual">Разговорный</option>
+                                <option value="advertising">Рекламный</option>
+                                <option value="humorous">Юмористический</option>
+                                <option value="professional">Профессиональный</option>
+                            </select>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <label for="target-platform">Целевая платформа:</label>
+                            <select id="target-platform">
+                                <option value="universal">Универсальный</option>
+                                <option value="vk">ВКонтакте</option>
+                                <option value="telegram">Telegram</option>
+                                <option value="instagram">Instagram</option>
+                                <option value="tiktok">TikTok</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Кнопка обработки -->
+                    <button class="btn btn-ai-process" id="process-content-btn">
+                        <i class="fas fa-robot"></i>
+                        Обработать с ГигаЧат
+                    </button>
+                </div>
+
+                <!-- Панель результатов -->
+                <div class="results-panel hidden" id="results-panel">
+                    <h3>Результаты обработки</h3>
+                    
+                    <div class="processing-status" id="processing-status">
+                        <div class="status-indicator">
+                            <div class="loading-spinner"></div>
+                            <span>ГигаЧат обрабатывает ваш контент...</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill"></div>
+                        </div>
+                    </div>
+
+                    <div class="results-content hidden" id="results-content">
+                        <div class="result-variants">
+                            <!-- Варианты будут добавлены динамически через JavaScript -->
+                        </div>
+                        
+                        <div class="result-actions">
+                            <button class="btn btn-primary" id="save-result-btn">
+                                <i class="fas fa-save"></i>
+                                Сохранить результат
+                            </button>
+                            <button class="btn btn-secondary" id="regenerate-btn">
+                                <i class="fas fa-redo"></i>
+                                Создать новые варианты
+                            </button>
+                            <button class="btn btn-success" id="send-moderation-btn">
+                                <i class="fas fa-paper-plane"></i>
+                                Отправить на модерацию
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Остальные страницы (заглушки для навигации) -->
+        <div class="content-page" id="page-projects">
+            <div class="page-header">
+                <h1>Мои проекты</h1>
+                <p>История ваших проектов и созданного контента</p>
+            </div>
+            <div class="placeholder-content">
+                <i class="fas fa-folder-open"></i>
+                <p>Раздел в разработке</p>
+            </div>
+        </div>
+
+        <div class="content-page" id="page-social-networks">
+            <div class="page-header">
+                <h1>Социальные сети</h1>
+                <p>Подключение и управление аккаунтами социальных сетей</p>
+            </div>
+            <div class="placeholder-content">
+                <i class="fas fa-share-alt"></i>
+                <p>Раздел в разработке</p>
+            </div>
+        </div>
+
+        <div class="content-page" id="page-archive">
+            <div class="page-header">
+                <h1>Архив</h1>
+                <p>Все созданные материалы</p>
+            </div>
+            <div class="placeholder-content">
+                <i class="fas fa-archive"></i>
+                <p>Раздел в разработке</p>
+            </div>
+        </div>
+
+        <div class="content-page" id="page-analytics">
+            <div class="page-header">
+                <h1>Аналитика</h1>
+                <p>Статистика использования и эффективности контента</p>
+            </div>
+            <div class="placeholder-content">
+                <i class="fas fa-chart-bar"></i>
+                <p>Раздел в разработке</p>
+            </div>
+        </div>
+
+        <div class="content-page" id="page-pricing">
+            <div class="page-header">
+                <h1>Тарифы</h1>
+                <p>Планы подписки и цены</p>
+            </div>
+            <div class="placeholder-content">
+                <i class="fas fa-crown"></i>
+                <p>Раздел в разработке</p>
+            </div>
+        </div>
+
+        <div class="content-page" id="page-about">
+            <div class="page-header">
+                <h1>О нас</h1>
+                <p>Информация о платформе</p>
+            </div>
+            <div class="placeholder-content">
+                <i class="fas fa-info-circle"></i>
+                <p>Раздел в разработке</p>
+            </div>
+        </div>
+
+        <div class="content-page" id="page-support">
+            <div class="page-header">
+                <h1>Поддержка</h1>
+                <p>Помощь и обратная связь</p>
+            </div>
+            <div class="placeholder-content">
+                <i class="fas fa-life-ring"></i>
+                <p>Раздел в разработке</p>
+            </div>
+        </div>
+
+        <!-- Админские страницы (скрыты по умолчанию) -->
+        <div class="content-page" id="page-admin-dashboard">
+            <div class="page-header">
+                <h1>Админ панель</h1>
+                <p>Управление системой</p>
+            </div>
+            <div class="placeholder-content">
+                <i class="fas fa-tachometer-alt"></i>
+                <p>Доступно только администраторам</p>
+            </div>
+        </div>
+
+        <div class="content-page" id="page-admin-users">
+            <div class="page-header">
+                <h1>Управление пользователями</h1>
+                <p>Администрирование учетных записей</p>
+            </div>
+            <div class="placeholder-content">
+                <i class="fas fa-users-cog"></i>
+                <p>Доступно только администраторам</p>
+            </div>
+        </div>
+
+        <div class="content-page" id="page-admin-moderation">
+            <div class="page-header">
+                <h1>Модерация контента</h1>
+                <p>Проверка и одобрение контента перед публикацией</p>
+            </div>
+            
+            <!-- Это важная страница для работы с ИИ - здесь будет модерация -->
+            <div class="moderation-workspace">
+                <div class="moderation-queue">
+                    <h3>Очередь на модерацию</h3>
+                    <div class="queue-filters">
+                        <button class="filter-btn active" data-filter="all">Все</button>
+                        <button class="filter-btn" data-filter="pending">Ожидание</button>
+                        <button class="filter-btn" data-filter="approved">Одобрено</button>
+                        <button class="filter-btn" data-filter="rejected">Отклонено</button>
+                    </div>
+                    <div class="moderation-list" id="moderation-list">
+                        <!-- Элементы модерации будут загружаться через JavaScript -->
+                    </div>
+                </div>
+                
+                <div class="moderation-preview">
+                    <h3>Предварительный просмотр</h3>
+                    <div class="preview-content" id="preview-content">
+                        <p>Выберите элемент из очереди для просмотра</p>
+                    </div>
+                    <div class="moderation-actions hidden" id="moderation-actions">
+                        <button class="btn btn-success" id="approve-btn">
+                            <i class="fas fa-check"></i>
+                            Одобрить
+                        </button>
+                        <button class="btn btn-danger" id="reject-btn">
+                            <i class="fas fa-times"></i>
+                            Отклонить
+                        </button>
+                        <button class="btn btn-warning" id="edit-btn">
+                            <i class="fas fa-edit"></i>
+                            Редактировать
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Модальные окна для авторизации -->
+    
+    <!-- Модальное окно входа -->
+    <div class="modal hidden" id="login-modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Вход в аккаунт</h2>
+                <button class="modal-close" id="login-modal-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="login-email">Email или номер телефона:</label>
+                        <input type="text" id="login-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Пароль:</label>
+                        <input type="password" id="login-password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Войти
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно регистрации -->
+    <div class="modal hidden" id="register-modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Регистрация</h2>
+                <button class="modal-close" id="register-modal-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <!-- Форма регистрации -->
+                <div class="registration-step active" id="registration-form">
+                    <form id="register-form">
+                        <div class="form-group">
+                            <label for="register-fullname">ФИО:</label>
+                            <input type="text" id="register-fullname" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-email">Email:</label>
+                            <input type="email" id="register-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-phone">Номер телефона:</label>
+                            <input type="tel" id="register-phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-password">Пароль:</label>
+                            <input type="password" id="register-password" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-confirm-password">Подтверждение пароля:</label>
+                            <input type="password" id="register-confirm-password" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="terms-checkbox" required>
+                                <span class="checkmark"></span>
+                                Я согласен с <a href="#" class="terms-link">условиями использования</a> и <a href="#" class="privacy-link">политикой конфиденциальности</a>
+                            </label>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-user-plus"></i>
+                            Зарегистрироваться
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Подтверждение email -->
+                <div class="registration-step hidden" id="email-verification">
+                    <div class="verification-content">
+                        <i class="fas fa-envelope-open-text verification-icon"></i>
+                        <h3>Подтверждение Email</h3>
+                        <p>Мы отправили код подтверждения на ваш email</p>
+                        <form id="verification-form">
+                            <div class="form-group">
+                                <label for="verification-code">Введите код подтверждения:</label>
+                                <input type="text" id="verification-code" maxlength="6" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-check"></i>
+                                Продолжить
+                            </button>
+                        </form>
+                        <div class="resend-code">
+                            <p>Не получили код? <a href="#" id="resend-code-link">Отправить снова</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Подключаем скрипты -->
+    <script src="background/background_script.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/navigation.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/ai-services.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+[2025-12-13 15:54:09] INFO: HybridAI: Sending message {"provider":"gigachat","session_id":null,"user_id":1}
+[2025-12-13 15:54:11] WARNING: HybridAI: Python service unavailable, using fallback 
+[2025-12-13 15:54:11] INFO: HybridAI: Using PHP fallback service {"provider":"gigachat","session_id":null}
+[2025-12-13 16:22:26] INFO: HybridAI: Sending message {"provider":"gigachat","session_id":null,"user_id":1}
+[2025-12-13 16:22:28] WARNING: HybridAI: Python service unavailable, using fallback 
+[2025-12-13 16:22:28] INFO: HybridAI: Using PHP fallback service {"provider":"gigachat","session_id":null}
+[2025-12-13 16:22:28] INFO: AIService: Using mock response {"provider":"gigachat","reason":"Provider not configured"}
+[2025-12-13 16:22:28] INFO: AIService: Using mock response {"provider":"openai","reason":"Provider not configured"}
+[2025-12-13 16:40:04] INFO: HybridAI: Sending message {"provider":"gigachat","session_id":null,"user_id":1}
+[2025-12-13 16:40:06] WARNING: HybridAI: Python service unavailable, using fallback 
+[2025-12-13 16:40:06] INFO: HybridAI: Using PHP fallback service {"provider":"gigachat","session_id":null}
+[2025-12-13 16:40:06] INFO: AIService: Using mock response {"provider":"gigachat","reason":"Provider not configured"}
+[2025-12-13 16:40:06] INFO: AIService: Using mock response {"provider":"openai","reason":"Provider not configured"}

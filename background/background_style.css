@@ -1,0 +1,388 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+article,
+aside,
+details,
+figcaption,
+figure,
+footer,
+header,
+hgroup,
+menu,
+nav,
+section {
+    display: block;
+}
+
+body {
+    line-height: 1.6;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+    overflow-x: hidden;
+}
+
+ol,
+ul {
+    list-style: none;
+}
+
+blockquote,
+q {
+    quotes: none;
+}
+
+blockquote::before,
+blockquote::after,
+q::before,
+q::after {
+    content: '';
+}
+
+table {
+    border-collapse: collapse;
+    border-spacing: 0;
+}
+
+/* Улучшенный фон с дополнительными слоями */
+html {
+    width: 100%;
+    height: 100vh;
+    background: 
+        radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.2) 0%, transparent 50%),
+        linear-gradient(135deg,
+            rgb(15, 15, 35),
+            rgb(25, 25, 45),
+            rgb(35, 25, 55),
+            rgb(45, 15, 45),
+            rgb(25, 15, 35),
+            rgb(15, 25, 45)
+        );
+    animation: backgroundShift 100s ease-in-out infinite alternate;
+    background-size: 300% 300%;
+    position: relative;
+}
+
+/* Добавляем движущиеся геометрические фигуры */
+html::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.05) 0%, transparent 20%),
+        radial-gradient(circle at 90% 80%, rgba(255, 255, 255, 0.03) 0%, transparent 25%);
+    animation: floatingShapes 30s linear infinite;
+    pointer-events: none;
+    z-index: -1;
+}
+
+@keyframes backgroundShift {
+    0% { 
+        background-position: 0% 0%, 100% 100%, 50% 50%, 0% 100%; 
+        filter: hue-rotate(0deg) brightness(1);
+    }
+    25% { 
+        background-position: 100% 0%, 0% 100%, 100% 50%, 25% 75%; 
+        filter: hue-rotate(90deg) brightness(1.1);
+    }
+    50% { 
+        background-position: 100% 100%, 0% 0%, 50% 100%, 50% 50%; 
+        filter: hue-rotate(180deg) brightness(0.9);
+    }
+    75% { 
+        background-position: 0% 100%, 100% 0%, 0% 50%, 75% 25%; 
+        filter: hue-rotate(270deg) brightness(1.1);
+    }
+    100% { 
+        background-position: 0% 0%, 100% 100%, 50% 50%, 100% 0%; 
+        filter: hue-rotate(360deg) brightness(1);
+    }
+}
+
+@keyframes floatingShapes {
+    0% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(180deg); }
+    100% { transform: translateY(0px) rotate(360deg); }
+}
+
+/* Улучшенный эффект ряби */
+.ripple {
+    position: fixed;
+    border-radius: 50%;
+    background: radial-gradient(circle, 
+        rgba(255, 255, 255, 0.8) 0%, 
+        rgba(120, 219, 255, 0.6) 30%, 
+        rgba(255, 119, 198, 0.4) 60%, 
+        transparent 100%);
+    transform: scale(0);
+    animation: advancedRipple 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    pointer-events: none;
+    z-index: 9999;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+@keyframes advancedRipple {
+    0% {
+        transform: scale(0) rotate(0deg);
+        opacity: 1;
+        filter: blur(0px);
+    }
+    50% {
+        transform: scale(5) rotate(180deg);
+        opacity: 0.7;
+        filter: blur(2px);
+    }
+    100% {
+        transform: scale(15) rotate(360deg);
+        opacity: 0;
+        filter: blur(5px);
+    }
+}
+
+/* Анимированная шапка */
+header {
+    background: linear-gradient(135deg, 
+        rgba(34, 58, 94, 0.95), 
+        rgba(94, 34, 84, 0.95), 
+        rgba(34, 94, 74, 0.95));
+    color: white;
+    padding: 2rem 0;
+    text-align: center;
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    animation: headerGlow 4s ease-in-out infinite alternate;
+}
+
+header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    animation: headerSweep 3s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes headerGlow {
+    0% { box-shadow: 0 0 20px rgba(120, 219, 255, 0.3); }
+    100% { box-shadow: 0 0 40px rgba(255, 119, 198, 0.5); }
+}
+
+@keyframes headerSweep {
+    0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+    100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+}
+
+/* Улучшенный основной контент */
+main {
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    padding: 2rem;
+    backdrop-filter: blur(1px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    position: relative;
+}
+
+main::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, 
+        rgba(255, 255, 255, 0.1) 0%, 
+        transparent 30%, 
+        transparent 70%, 
+        rgba(255, 255, 255, 0.05) 100%);
+    border-radius: 20px;
+    opacity: 0;
+    animation: contentShimmer 4s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes contentShimmer {
+    0%, 100% { opacity: 0; }
+    50% { opacity: 1; }
+}
+
+/* Улучшенные инпуты с продвинутыми эффектами */
+input {
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    position: relative;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    padding: 12px 16px;
+    color: white;
+    backdrop-filter: blur(10px);
+}
+
+input:focus {
+    outline: none;
+    transform: translateY(-2px) scale(1.02);
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(120, 219, 255, 0.8);
+    box-shadow: 
+        0 0 30px rgba(120, 219, 255, 0.4),
+        0 10px 25px rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+    transition: all 0.3s ease;
+}
+
+input:focus::placeholder {
+    color: rgba(255, 255, 255, 0.8);
+    transform: translateY(-2px);
+}
+
+/* Добавляем анимированные иконки/декор */
+.floating-elements {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -2;
+}
+
+.floating-element {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    animation: floatUpDown 8s ease-in-out infinite;
+}
+
+.floating-element:nth-child(1) {
+    width: 60px;
+    height: 60px;
+    top: 20%;
+    left: 10%;
+    animation-delay: 0s;
+    animation-duration: 12s;
+}
+
+.floating-element:nth-child(2) {
+    width: 40px;
+    height: 40px;
+    top: 60%;
+    right: 15%;
+    animation-delay: 2s;
+    animation-duration: 10s;
+}
+
+.floating-element:nth-child(3) {
+    width: 80px;
+    height: 80px;
+    bottom: 20%;
+    left: 20%;
+    animation-delay: 4s;
+    animation-duration: 14s;
+}
+
+@keyframes floatUpDown {
+    0%, 100% { 
+        transform: translateY(0px) rotate(0deg) scale(1);
+        opacity: 0.3;
+    }
+    25% { 
+        transform: translateY(-30px) rotate(90deg) scale(1.1);
+        opacity: 0.6;
+    }
+    50% { 
+        transform: translateY(-60px) rotate(180deg) scale(0.9);
+        opacity: 0.8;
+    }
+    75% { 
+        transform: translateY(-30px) rotate(270deg) scale(1.05);
+        opacity: 0.5;
+    }
+}
+
+/* Анимация появления контента */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+main > * {
+    animation: fadeInUp 0.8s ease-out forwards;
+    opacity: 0;
+}
+
+main > *:nth-child(1) { animation-delay: 0.1s; }
+main > *:nth-child(2) { animation-delay: 0.2s; }
+main > *:nth-child(3) { animation-delay: 0.3s; }
+main > *:nth-child(4) { animation-delay: 0.4s; }
+
+/* Интерактивные кнопки */
+button {
+    background: linear-gradient(135deg, 
+        rgba(120, 219, 255, 0.8), 
+        rgba(255, 119, 198, 0.8));
+    border: none;
+    padding: 12px 24px;
+    border-radius: 25px;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    position: relative;
+    overflow: hidden;
+}
+
+button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, 
+        transparent, 
+        rgba(255, 255, 255, 0.4), 
+        transparent);
+    transition: left 0.5s;
+}
+
+button:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 15px 35px rgba(120, 219, 255, 0.4);
+}
+
+button:hover::before {
+    left: 100%;
+}
+
+button:active {
+    transform: translateY(-1px) scale(1.02);
+}

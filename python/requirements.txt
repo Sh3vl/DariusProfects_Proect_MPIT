@@ -1,0 +1,35 @@
+# FastAPI и веб-сервер
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+python-multipart==0.0.6
+
+# Python AI Service
+USE_PYTHON_AI=true
+PYTHON_AI_URL=http://localhost:8000
+PYTHON_AI_TIMEOUT=30
+
+# HTTP клиенты
+httpx==0.25.2
+requests==2.31.0
+
+# База данных
+PyMySQL==1.1.0
+mysql-connector-python==8.2.0
+
+# Конфигурация
+python-dotenv==1.0.0
+pydantic==2.5.0
+pydantic-settings==2.1.0
+
+# Логирование
+loguru==0.7.2
+
+# Асинхронность
+asyncio==3.4.3
+
+# Аутентификация
+PyJWT==2.8.0
+
+# Утилиты
+python-dateutil==2.8.2
+pytz==2023.3
